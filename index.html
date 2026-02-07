@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Selamat Ulang Tahun Asep 🎉</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+  color:#fff;
+}
+
+/* BALON */
+.balloon{
+  position:absolute;
+  bottom:-120px;
+  width:55px;
+  height:75px;
+  border-radius:50%;
+  animation: floatUp 10s linear infinite;
+  opacity:.85;
+}
+.balloon::after{
+  content:'';
+  position:absolute;
+  width:2px;
+  height:35px;
+  background:#555;
+  left:50%;
+  top:75px;
+}
+.b1{background:#ff4d4d; left:10%;}
+.b2{background:#4da6ff; left:30%; animation-delay:2s;}
+.b3{background:#4dff88; left:50%; animation-delay:4s;}
+.b4{background:#ffd84d; left:70%; animation-delay:6s;}
+.b5{background:#ff66cc; left:90%; animation-delay:8s;}
+
+@keyframes floatUp{
+  from{transform:translateY(0);}
+  to{transform:translateY(-120vh);}
+}
+
+/* SLIDE */
+.slide{
+  display:none;
+  width:100vw;
+  height:100vh;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation: fade 1s ease;
+}
+
+.active{display:flex;}
+
+@keyframes fade{
+  from{opacity:0; transform:scale(.9);}
+  to{opacity:1; transform:scale(1);}
+}
+
+button{
+  margin-top:30px;
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  background:#ffcc00;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{transform:scale(1.1);}
+
+/* KUE */
+.cake{
+  font-size:120px;
+  animation: float 2s infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-15px);}
+  100%{transform:translateY(0);}
+}
+.candle-off{filter:grayscale(100%); opacity:.6;}
+.candle-on{text-shadow:0 0 20px orange;}
+
+/* SLIDE 4 */
+.zoom{animation: zoomIn 1.2s ease;}
+@keyframes zoomIn{
+  from{opacity:0; transform:scale(0);}
+  to{opacity:1; transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- BALON -->
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+<div class="balloon b5"></div>
+
+<!-- SLIDE 1 -->
+<div class="slide active" id="s1">
+  <h1>🎉 Halo Asep 🎉</h1>
+  <p>Hari ini bukan hari biasa…</p>
+  <button onclick="go(2)">Mulai</button>
+</div>
+
+<!-- SLIDE 2 -->
+<div class="slide" id="s2">
+  <h2>Kue Ulang Tahun 🎂</h2>
+  <div id="cake" class="cake candle-off">🎂</div>
+  <p id="info">Lilin masih mati</p>
+  <button onclick="light()">Nyalakan Lilin</button>
+  <button onclick="go(3)">Lanjut</button>
+</div>
+
+<!-- SLIDE 3 -->
+<div class="slide" id="s3">
+  <h1>🎊 Selamat Ulang Tahun Asep 🎊</h1>
+  <p>
+    Semoga panjang umur,<br>
+    sehat selalu,<br>
+    dan semua impian tercapai.
+  </p>
+  <button onclick="go(4)">Pesan Terakhir</button>
+</div>
+
+<!-- SLIDE 4 -->
+<div class="slide" id="s4">
+  <h1 class="zoom">🙏 Permintaan Maaf</h1>
+  <p class="zoom">
+    Kalau ada kata atau sikap yang kurang berkenan,<br>
+    dengan tulus gue minta maaf ya, Sep.<br><br>
+    Semoga kita tetap solid 🤝
+  </p>
+</div>
+
+<audio id="music" src="monokrom.mp3"></audio>
+
+<script>
+function go(n){
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  if(n===3){document.getElementById('music').play();}
+}
+function light(){
+  cake.classList.remove('candle-off');
+  cake.classList.add('candle-on');
+  info.innerText="Lilin menyala ✨";
+}
+</script>
+
+</body>
+</html>
